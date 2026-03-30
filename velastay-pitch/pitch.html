@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VelaStay — Pitch Deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --teal: #0A7B6E;
+      --teal-light: #0D9E8E;
+      --teal-dark: #075E54;
+      --coral: #E8563A;
+      --coral-light: #F06B52;
+      --sand: #F5EDD6;
+      --navy: #1A2B3C;
+      --navy-light: #243650;
+      --cream: #FAFAF8;
+    }
+
+    html {
+      scroll-snap-type: y mandatory;
+      overflow-y: scroll;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--navy);
+      color: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .slide {
+      scroll-snap-align: start;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 3rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide-inner {
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 1.1;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      line-height: 1.15;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      font-size: clamp(1rem, 2vw, 1.35rem);
+      color: rgba(255,255,255,0.6);
+      margin-top: 1rem;
+      line-height: 1.6;
+    }
+
+    /* --- SLIDE 1: COVER --- */
+    .slide-cover {
+      background: linear-gradient(rgba(26,43,60,0.85), rgba(26,43,60,0.92)),
+                  url('https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=1600&q=80') center/cover no-repeat;
+      text-align: center;
+    }
+
+    .logo-mark {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 2rem;
+    }
+
+    .logo-text {
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--teal-light);
+      letter-spacing: -0.02em;
+    }
+
+    .logo-text span { font-weight: 400; }
+
+    .tagline {
+      font-size: 1.5rem;
+      color: rgba(255,255,255,0.7);
+      margin-top: 1rem;
+    }
+
+    .domain {
+      position: absolute;
+      bottom: 2rem;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* --- SLIDE 2: PROBLEM --- */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .stat-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 1rem;
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: clamp(3rem, 6vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .stat-number.coral { color: var(--coral); }
+    .stat-number.teal { color: var(--teal-light); }
+
+    .stat-label {
+      margin-top: 1rem;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.5;
+    }
+
+    /* --- SLIDE 3: SOLUTION --- */
+    .solution-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+
+    .wa-mockup {
+      background: #ECE5DD;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      max-width: 340px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+    }
+
+    .wa-header {
+      background: var(--teal-dark);
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .wa-avatar {
+      width: 32px;
+      height: 32px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+    }
+
+    .wa-name {
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .wa-status {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.7rem;
+    }
+
+    .wa-messages {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .wa-msg {
+      max-width: 85%;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.5rem;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      color: #333;
+    }
+
+    .wa-msg.guest {
+      background: #DCF8C6;
+      align-self: flex-end;
+    }
+
+    .wa-msg.cori {
+      background: #fff;
+      align-self: flex-start;
+    }
+
+    .bullet-list {
+      list-style: none;
+      margin-top: 2rem;
+    }
+
+    .bullet-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .bullet-check {
+      color: var(--teal-light);
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    /* --- SLIDE 4: HOW IT WORKS --- */
+    .flow {
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .flow-step {
+      flex: 1;
+      min-width: 160px;
+      text-align: center;
+      padding: 0 0.5rem;
+    }
+
+    .flow-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--teal);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-size: 1.5rem;
+    }
+
+    .flow-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .flow-desc {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.4;
+    }
+
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      padding-top: 1rem;
+      color: var(--teal-light);
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    /* --- SLIDE 5: PRICING --- */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .plan-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 1rem;
+      padding: 2rem;
+    }
+
+    .plan-card.highlighted {
+      background: rgba(10,123,110,0.15);
+      border: 2px solid var(--teal);
+      position: relative;
+    }
+
+    .plan-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--teal);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.25rem 1rem;
+      border-radius: 1rem;
+      white-space: nowrap;
+    }
+
+    .plan-name {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .plan-price {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin: 0.75rem 0 0.25rem;
+    }
+
+    .plan-period {
+      color: rgba(255,255,255,0.4);
+      font-size: 0.85rem;
+    }
+
+    .plan-setup {
+      color: rgba(255,255,255,0.35);
+      font-size: 0.8rem;
+      margin-top: 0.25rem;
+    }
+
+    .plan-features {
+      list-style: none;
+      margin-top: 1.5rem;
+    }
+
+    .plan-features li {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.65);
+      padding: 0.4rem 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .plan-features li::before {
+      content: '✓';
+      color: var(--teal-light);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .roi-box {
+      margin-top: 2.5rem;
+      background: rgba(232,86,58,0.15);
+      border: 1px solid rgba(232,86,58,0.3);
+      border-radius: 1rem;
+      padding: 1.5rem 2rem;
+      text-align: center;
+    }
+
+    .roi-box p {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .roi-box .highlight {
+      color: var(--coral);
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-top: 0.5rem;
+      display: block;
+    }
+
+    .roi-box .small {
+      color: rgba(255,255,255,0.4);
+      font-size: 0.8rem;
+      margin-top: 0.75rem;
+      font-weight: 400;
+    }
+
+    /* --- SLIDE 6: NEXT STEPS --- */
+    .slide-cta { text-align: center; }
+
+    .steps-row {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .cta-step {
+      text-align: center;
+      max-width: 200px;
+    }
+
+    .cta-step-num {
+      width: 48px;
+      height: 48px;
+      background: var(--teal);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin: 0 auto 1rem;
+    }
+
+    .cta-step-title {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .cta-step-desc {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .cta-domain {
+      margin-top: 3rem;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--teal-light);
+    }
+
+    .qr-placeholder {
+      margin-top: 2rem;
+      width: 120px;
+      height: 120px;
+      border: 2px dashed rgba(255,255,255,0.2);
+      border-radius: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.3);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .wa-contact {
+      margin-top: 1.5rem;
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* --- NAV DOTS --- */
+    .nav-dots {
+      position: fixed;
+      right: 1.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      z-index: 100;
+    }
+
+    .nav-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      padding: 0;
+    }
+
+    .nav-dot.active {
+      background: var(--teal-light);
+      transform: scale(1.3);
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 768px) {
+      .solution-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .flow { flex-direction: column; align-items: center; }
+      .flow-arrow { transform: rotate(90deg); padding: 0.5rem 0; }
+      .flow-step { min-width: auto; }
+      .nav-dots { display: none; }
+      .slide { padding: 2rem 1.25rem; }
+    }
+
+    /* --- PRINT --- */
+    @media print {
+      html { scroll-snap-type: none; }
+      .slide {
+        min-height: auto;
+        height: 100vh;
+        page-break-after: always;
+        page-break-inside: avoid;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .nav-dots { display: none; }
+      body { background: var(--navy) !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV DOTS -->
+  <div class="nav-dots" id="navDots"></div>
+
+  <!-- SLIDE 1: COVER -->
+  <section class="slide slide-cover">
+    <div class="slide-inner" style="text-align:center;">
+      <svg class="logo-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 56 L32 8 L36 56Z" fill="#0D9E8E" opacity="0.9"/>
+        <path d="M32 8 C32 8 52 24 48 56 L36 56Z" fill="#0D9E8E" opacity="0.65"/>
+      </svg>
+      <div class="logo-text">Vela<span>Stay</span></div>
+      <div class="tagline">Tu hospedaje, siempre encendido.</div>
+      <div class="domain">velastay.app</div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PROBLEM -->
+  <section class="slide">
+    <div class="slide-inner">
+      <h2>Tu hospedaje está perdiendo reservas ahora mismo.</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number coral">60%</div>
+          <div class="stat-label">de reservas se pierden por respuesta lenta</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number teal">$700/mes</div>
+          <div class="stat-label">cuesta un recepcionista. No trabaja 24/7</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number coral">20%</div>
+          <div class="stat-label">se lleva Airbnb de cada reserva que hacés</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: SOLUTION -->
+  <section class="slide">
+    <div class="slide-inner">
+      <h2>Conocé a Cori — tu recepcionista de IA</h2>
+      <p class="subtitle">Un empleado virtual que trabaja 24/7 por menos de $10 al día.</p>
+      <div class="solution-grid">
+        <div class="wa-mockup">
+          <div class="wa-header">
+            <div class="wa-avatar"></div>
+            <div>
+              <div class="wa-name">Cori — Asistente VelaStay</div>
+              <div class="wa-status">en línea</div>
+            </div>
+          </div>
+          <div class="wa-messages">
+            <div class="wa-msg guest">Hola! Tienen disponibilidad para este fin de semana? 🏖️</div>
+            <div class="wa-msg cori">¡Hola! 😊 Sí, tenemos disponibilidad del viernes al domingo. La tarifa es $95/noche. ¿Querés que te reserve?</div>
+            <div class="wa-msg guest">¡Sí por favor!</div>
+            <div class="wa-msg cori">Perfecto! Te envío el link de pago. El check-in es a las 3pm 🏡</div>
+          </div>
+        </div>
+        <div>
+          <ul class="bullet-list">
+            <li><span class="bullet-check">✓</span> Responde en menos de 3 segundos</li>
+            <li><span class="bullet-check">✓</span> Habla español e inglés</li>
+            <li><span class="bullet-check">✓</span> Nunca se toma un día libre</li>
+            <li><span class="bullet-check">✓</span> Confirma reservas y cobra pagos</li>
+            <li><span class="bullet-check">✓</span> WhatsApp + Facebook + Instagram</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: HOW IT WORKS -->
+  <section class="slide">
+    <div class="slide-inner" style="text-align:center;">
+      <h2>Así funciona VelaStay</h2>
+      <div class="flow">
+        <div class="flow-step">
+          <div class="flow-icon">💬</div>
+          <div class="flow-title">Huésped escribe</div>
+          <div class="flow-desc">Por WhatsApp, web o redes sociales</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-icon">🤖</div>
+          <div class="flow-title">Cori responde</div>
+          <div class="flow-desc">Consulta disponibilidad y responde al instante</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-icon">✅</div>
+          <div class="flow-title">Reserva confirmada</div>
+          <div class="flow-desc">Confirma fechas y datos del huésped</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-icon">💳</div>
+          <div class="flow-title">Pago recibido</div>
+          <div class="flow-desc">SINPE Móvil o tarjeta de crédito</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-icon">📊</div>
+          <div class="flow-title">Tu dashboard</div>
+          <div class="flow-desc">Todo visible en un solo lugar</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: PRICING + ROI -->
+  <section class="slide">
+    <div class="slide-inner">
+      <h2 style="text-align:center;">Una inversión que se paga sola</h2>
+      <div class="pricing-grid">
+        <div class="plan-card">
+          <div class="plan-name">Starter</div>
+          <div class="plan-price">$297</div>
+          <div class="plan-period">/mes</div>
+          <div class="plan-setup">+ $800 setup único</div>
+          <ul class="plan-features">
+            <li>1 propiedad</li>
+            <li>Cori en WhatsApp</li>
+            <li>Web profesional con reservas</li>
+            <li>Sincronización iCal</li>
+            <li>Soporte por email</li>
+          </ul>
+        </div>
+        <div class="plan-card highlighted">
+          <div class="plan-badge">Más popular</div>
+          <div class="plan-name">Pro</div>
+          <div class="plan-price">$497</div>
+          <div class="plan-period">/mes</div>
+          <div class="plan-setup">+ $1,500 setup único</div>
+          <ul class="plan-features">
+            <li>Hasta 3 propiedades</li>
+            <li>WhatsApp + Facebook/Instagram</li>
+            <li>Integración PMS</li>
+            <li>Verificación de pagos SINPE</li>
+            <li>Dashboard de reservas</li>
+            <li>Soporte prioritario</li>
+          </ul>
+        </div>
+        <div class="plan-card">
+          <div class="plan-name">Business</div>
+          <div class="plan-price">$897</div>
+          <div class="plan-period">/mes</div>
+          <div class="plan-setup">+ $2,500 setup único</div>
+          <ul class="plan-features">
+            <li>Hasta 10 propiedades</li>
+            <li>Todo lo del Pro</li>
+            <li>Múltiples WhatsApp</li>
+            <li>Integraciones a medida</li>
+            <li>Onboarding presencial</li>
+            <li>Reunión mensual + SLA 24h</li>
+          </ul>
+        </div>
+      </div>
+      <div class="roi-box">
+        <p>2 reservas extra al mes = el plan pagado.</p>
+        <span class="highlight">Todo lo demás es ganancia pura.</span>
+        <p class="small">Sin contratos. Cancelá cuando quieras.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: NEXT STEPS -->
+  <section class="slide slide-cta">
+    <div class="slide-inner">
+      <h1>¿Empezamos?</h1>
+      <div class="steps-row">
+        <div class="cta-step">
+          <div class="cta-step-num">1</div>
+          <div class="cta-step-title">Agenda tu demo</div>
+          <div class="cta-step-desc">30 minutos, gratis, sin compromiso</div>
+        </div>
+        <div class="cta-step">
+          <div class="cta-step-num">2</div>
+          <div class="cta-step-title">Configuramos tu Cori</div>
+          <div class="cta-step-desc">En 5 días hábiles tu agente está listo</div>
+        </div>
+        <div class="cta-step">
+          <div class="cta-step-num">3</div>
+          <div class="cta-step-title">Empezás a recibir reservas</div>
+          <div class="cta-step-desc">Cori atiende, confirma y cobra por vos</div>
+        </div>
+      </div>
+      <div class="cta-domain">velastay.app</div>
+      <div class="qr-placeholder">QR → velastay.app</div>
+      <div class="wa-contact">📱 +506 XXXX-XXXX</div>
+    </div>
+  </section>
+
+  <script>
+    // Navigation dots
+    const slides = document.querySelectorAll('.slide')
+    const dotsContainer = document.getElementById('navDots')
+
+    slides.forEach((slide, i) => {
+      const dot = document.createElement('button')
+      dot.className = 'nav-dot'
+      dot.setAttribute('aria-label', `Slide ${i + 1}`)
+      dot.addEventListener('click', () => {
+        slide.scrollIntoView({ behavior: 'smooth' })
+      })
+      dotsContainer.appendChild(dot)
+    })
+
+    // Active dot on scroll
+    const dots = dotsContainer.querySelectorAll('.nav-dot')
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const index = Array.from(slides).indexOf(entry.target)
+          dots.forEach((d, i) => d.classList.toggle('active', i === index))
+        }
+      })
+    }, { threshold: 0.5 })
+
+    slides.forEach(slide => observer.observe(slide))
+
+    // Keyboard navigation
+    let currentSlide = 0
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+        e.preventDefault()
+        currentSlide = Math.min(currentSlide + 1, slides.length - 1)
+        slides[currentSlide].scrollIntoView({ behavior: 'smooth' })
+      }
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+        e.preventDefault()
+        currentSlide = Math.max(currentSlide - 1, 0)
+        slides[currentSlide].scrollIntoView({ behavior: 'smooth' })
+      }
+    })
+
+    // Sync currentSlide with scroll
+    const scrollObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          currentSlide = Array.from(slides).indexOf(entry.target)
+        }
+      })
+    }, { threshold: 0.5 })
+
+    slides.forEach(slide => scrollObserver.observe(slide))
+  </script>
+</body>
+</html>

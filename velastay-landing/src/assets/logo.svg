@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 44" fill="none">
+  <!-- Sail/roof/flame mark -->
+  <path d="M4 38 L20 4 L24 38Z" fill="#0A7B6E" opacity="0.9"/>
+  <path d="M20 4 C20 4 36 16 32 38 L24 38Z" fill="#0A7B6E" opacity="0.65"/>
+  <!-- VelaStay text -->
+  <text x="44" y="33" font-family="Inter, sans-serif" font-size="26" fill="#0A7B6E">
+    <tspan font-weight="700">Vela</tspan><tspan font-weight="400">Stay</tspan>
+  </text>
+</svg>
